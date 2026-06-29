@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FREE FIRE — Выживи. Победи. Стань легендой.</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Rajdhani для заголовков, Inter для текста -->
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Логотип -->
+      <div class="nav-logo">
+        <span class="logo-ff">FF</span>
+        <span class="logo-text">FREE FIRE</span>
+      </div>
+
+      <!-- Бургер-меню для мобильных -->
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Ссылки навигации -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"       class="nav-link">Главная</a></li>
+        <li><a href="#characters" class="nav-link">Персонажи</a></li>
+        <li><a href="#weapons"    class="nav-link">Оружие</a></li>
+        <li><a href="#modes"      class="nav-link">Режимы</a></li>
+        <li><a href="#gallery"    class="nav-link">Галерея</a></li>
+        <li><a href="#home" class="nav-cta">Играть</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  
+  <section class="hero" id="home">
+    <!-- Анимированный канвас с огнём и частицами -->
+    <canvas id="fireCanvas"></canvas>
+
+    <!-- Слой дыма (CSS-анимация) -->
+    <div class="smoke-layer">
+      <div class="smoke smoke-1"></div>
+      <div class="smoke smoke-2"></div>
+      <div class="smoke smoke-3"></div>
+    </div>
+
+    <!-- Контент баннера -->
+    <div class="hero-content">
+      <div class="hero-eyebrow">BATTLE ROYALE</div>
+      <h1 class="hero-title">
+        <span class="title-free">FREE</span>
+        <span class="title-fire">FIRE</span>
+      </h1>
+      <p class="hero-sub">Выживи. Победи. Стань легендой.</p>
+
+      <!-- Кнопки -->
+      <div class="hero-buttons">
+        <button class="btn-play" id="btnPlay">
+          <span class="btn-play-icon">▶</span>
+          <span>ИГРАТЬ БЕСПЛАТНО</span>
+          <div class="btn-glow"></div>
+        </button>
+        <button class="btn-trailer">СМОТРЕТЬ ТРЕЙЛЕР</button>
+      </div>
+
+      <!-- Счётчик игроков -->
+      <div class="player-counter">
+        <div class="counter-dot"></div>
+        <span class="counter-label">Онлайн сейчас:</span>
+        <span class="counter-value" id="playerCount">0</span>
+        <span class="counter-label">игроков</span>
+      </div>
+    </div>
+
+    <!-- Декоративные угловые рамки -->
+    <div class="hero-corner hero-corner--tl"></div>
+    <div class="hero-corner hero-corner--tr"></div>
+    <div class="hero-corner hero-corner--bl"></div>
+    <div class="hero-corner hero-corner--br"></div>
+
+    <!-- Стрелка вниз -->
+    <a href="#characters" class="scroll-arrow" aria-label="Прокрутить вниз">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </a>
+  </section>
+
+  <section class="countdown-section">
+    <div class="container">
+      <div class="countdown-wrapper">
+        <div class="countdown-label">СЛЕДУЮЩИЙ СЕЗОН НАЧНЁТСЯ ЧЕРЕЗ</div>
+        <div class="countdown-timer" id="countdown">
+          <div class="time-block">
+            <span class="time-value" id="cd-days">00</span>
+            <span class="time-unit">Дней</span>
+          </div>
+          <div class="time-sep">:</div>
+          <div class="time-block">
+            <span class="time-value" id="cd-hours">00</span>
+            <span class="time-unit">Часов</span>
+          </div>
+          <div class="time-sep">:</div>
+          <div class="time-block">
+            <span class="time-value" id="cd-minutes">00</span>
+            <span class="time-unit">Минут</span>
+          </div>
+          <div class="time-sep">:</div>
+          <div class="time-block">
+            <span class="time-value" id="cd-seconds">00</span>
+            <span class="time-unit">Секунд</span>
+          </div>
+        </div>
+        <div class="countdown-event">⚔ СЕЗОН 12: ПЕПЕЛ И ПЛАМЯ ⚔</div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section" id="characters">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">ВЫБЕРИ БОЙЦА</span>
+        <h2 class="section-title">ПЕРСОНАЖИ</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="characters-grid">
+
+        <!-- Карточка 1 -->
+        <article class="char-card" data-rarity="легендарный">
+          <div class="char-card-bg" style="--char-color: #ff4500;"></div>
+          <div class="char-avatar">
+            <!-- SVG-силуэт персонажа -->
+            <svg viewBox="0 0 120 200" class="char-svg" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="38" rx="22" ry="24" fill="#c0392b"/>
+              <rect x="34" y="62" width="52" height="72" rx="8" fill="#922b21"/>
+              <rect x="18" y="65" width="16" height="55" rx="7" fill="#c0392b"/>
+              <rect x="86" y="65" width="16" height="55" rx="7" fill="#c0392b"/>
+              <rect x="38" y="134" width="20" height="50" rx="7" fill="#922b21"/>
+              <rect x="62" y="134" width="20" height="50" rx="7" fill="#922b21"/>
+              <!-- Огненный нимб -->
+              <ellipse cx="60" cy="18" rx="26" ry="8" fill="none" stroke="#ff6b00" stroke-width="3" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="char-info">
+            <div class="char-rarity">⭐ ЛЕГЕНДАРНЫЙ</div>
+            <h3 class="char-name">АЛИСТЕР</h3>
+            <p class="char-role">Атакующий</p>
+            <div class="char-stats">
+              <div class="stat-bar">
+                <span class="stat-label">Сила</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:90%; --c:#ff4500;"></div></div>
+              </div>
+              <div class="stat-bar">
+                <span class="stat-label">Скорость</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:70%; --c:#ff6b00;"></div></div>
+              </div>
+              <div class="stat-bar">
+                <span class="stat-label">Защита</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:60%; --c:#ff4500;"></div></div>
+              </div>
+            </div>
+            <div class="char-ability">
+              <span class="ability-icon">🔥</span>
+              <span class="ability-name">Адское пламя</span>
+            </div>
+          </div>
+          <div class="char-hover-glow"></div>
+        </article>
+
+        <!-- Карточка 2 -->
+        <article class="char-card" data-rarity="эпический">
+          <div class="char-card-bg" style="--char-color: #8e44ad;"></div>
+          <div class="char-avatar">
+            <svg viewBox="0 0 120 200" class="char-svg" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="38" rx="22" ry="24" fill="#7d3c98"/>
+              <rect x="34" y="62" width="52" height="72" rx="8" fill="#6c3483"/>
+              <rect x="18" y="65" width="16" height="55" rx="7" fill="#7d3c98"/>
+              <rect x="86" y="65" width="16" height="55" rx="7" fill="#7d3c98"/>
+              <rect x="38" y="134" width="20" height="50" rx="7" fill="#6c3483"/>
+              <rect x="62" y="134" width="20" height="50" rx="7" fill="#6c3483"/>
+              <line x1="60" y1="62" x2="60" y2="134" stroke="#9b59b6" stroke-width="4" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="char-info">
+            <div class="char-rarity">💎 ЭПИЧЕСКИЙ</div>
+            <h3 class="char-name">ШАРОН</h3>
+            <p class="char-role">Разведчик</p>
+            <div class="char-stats">
+              <div class="stat-bar">
+                <span class="stat-label">Сила</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:65%; --c:#8e44ad;"></div></div>
+              </div>
+              <div class="stat-bar">
+                <span class="stat-label">Скорость</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:95%; --c:#9b59b6;"></div></div>
+              </div>
+              <div class="stat-bar">
+                <span class="stat-label">Защита</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:50%; --c:#8e44ad;"></div></div>
+              </div>
+            </div>
+            <div class="char-ability">
+              <span class="ability-icon">👁</span>
+              <span class="ability-name">Теневой взор</span>
+            </div>
+          </div>
+          <div class="char-hover-glow"></div>
+        </article>
+
+        <!-- Карточка 3 -->
+        <article class="char-card" data-rarity="редкий">
+          <div class="char-card-bg" style="--char-color: #1a7fce;"></div>
+          <div class="char-avatar">
+            <svg viewBox="0 0 120 200" class="char-svg" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="38" rx="22" ry="24" fill="#1a5276"/>
+              <rect x="34" y="62" width="52" height="72" rx="8" fill="#154360"/>
+              <rect x="18" y="65" width="16" height="55" rx="7" fill="#1a5276"/>
+              <rect x="86" y="65" width="16" height="55" rx="7" fill="#1a5276"/>
+              <rect x="38" y="134" width="20" height="50" rx="7" fill="#154360"/>
+              <rect x="62" y="134" width="20" height="50" rx="7" fill="#154360"/>
+              <rect x="44" y="70" width="32" height="20" rx="4" fill="#2e86c1" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="char-info">
+            <div class="char-rarity">🔷 РЕДКИЙ</div>
+            <h3 class="char-name">МАКС</h3>
+            <p class="char-role">Поддержка</p>
+            <div class="char-stats">
+              <div class="stat-bar">
+                <span class="stat-label">Сила</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:55%; --c:#1a7fce;"></div></div>
+              </div>
+              <div class="stat-bar">
+                <span class="stat-label">Скорость</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:75%; --c:#2980b9;"></div></div>
+              </div>
+              <div class="stat-bar">
+                <span class="stat-label">Защита</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:85%; --c:#1a7fce;"></div></div>
+              </div>
+            </div>
+            <div class="char-ability">
+              <span class="ability-icon">🛡</span>
+              <span class="ability-name">Ледяной щит</span>
+            </div>
+          </div>
+          <div class="char-hover-glow"></div>
+        </article>
+
+        <!-- Карточка 4 -->
+        <article class="char-card" data-rarity="легендарный">
+          <div class="char-card-bg" style="--char-color: #d4ac0d;"></div>
+          <div class="char-avatar">
+            <svg viewBox="0 0 120 200" class="char-svg" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="38" rx="22" ry="24" fill="#b7950b"/>
+              <rect x="34" y="62" width="52" height="72" rx="8" fill="#9a7d0a"/>
+              <rect x="18" y="65" width="16" height="55" rx="7" fill="#b7950b"/>
+              <rect x="86" y="65" width="16" height="55" rx="7" fill="#b7950b"/>
+              <rect x="38" y="134" width="20" height="50" rx="7" fill="#9a7d0a"/>
+              <rect x="62" y="134" width="20" height="50" rx="7" fill="#9a7d0a"/>
+              <polygon points="60,10 66,28 85,28 70,38 76,56 60,46 44,56 50,38 35,28 54,28" fill="#f1c40f" opacity="0.8"/>
+            </svg>
+          </div>
+          <div class="char-info">
+                <div class="char-rarity">👑 ЛЕГЕНДАРНЫЙ</div>
+            <h3 class="char-name">ЗАРА</h3>
+            <p class="char-role">Снайпер</p>
+            <div class="char-stats">
+              <div class="stat-bar">
+                <span class="stat-label">Сила</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:80%; --c:#d4ac0d;"></div></div>
+              </div>
+              <div class="stat-bar">
+                <span class="stat-label">Скорость</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:60%; --c:#f1c40f;"></div></div>
+              </div>
+              <div class="stat-bar">
+                <span class="stat-label">Защита</span>
+                <div class="stat-track"><div class="stat-fill" style="--w:70%; --c:#d4ac0d;"></div></div>
+              </div>
+            </div>
+            <div class="char-ability">
+              <span class="ability-icon">🎯</span>
+              <span class="ability-name">Золотой выстрел</span>
+            </div>
+          </div>
+          <div class="char-hover-glow"></div>
+        </article>
+
+      </div><!-- /characters-grid -->
+    </div>
+  </section>
+
+  
+  <section class="section section--dark" id="weapons">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">АРСЕНАЛ</span>
+        <h2 class="section-title">ОРУЖИЕ</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="weapons-grid">
+
+        <!-- Оружие 1 -->
+        <article class="weapon-card">
+          <div class="weapon-type-badge">ШТУРМОВАЯ</div>
+          <div class="weapon-visual">
+            <!-- SVG штурмовой винтовки -->
+            <svg viewBox="0 0 260 80" class="weapon-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ствол -->
+              <rect x="10" y="34" width="160" height="10" rx="3" fill="#555"/>
+              <rect x="10" y="36" width="155" height="6" rx="2" fill="#777"/>
+              <!-- Глушитель -->
+              <rect x="2" y="32" width="14" height="14" rx="3" fill="#444"/>
+              <!-- Тело -->
+              <rect x="140" y="28" width="80" height="22" rx="4" fill="#666"/>
+              <rect x="145" y="30" width="70" height="18" rx="3" fill="#7a7a7a"/>
+              <!-- Рукоять -->
+              <rect x="182" y="50" width="22" height="26" rx="5" fill="#555"/>
+              <!-- Прицел -->
+              <rect x="165" y="22" width="30" height="10" rx="3" fill="#333"/>
+              <rect x="172" y="20" width="16" height="5" rx="2" fill="#444"/>
+              <!-- Магазин -->
+              <rect x="196" y="50" width="14" height="20" rx="3" fill="#444"/>
+              <!-- Вспышка дула -->
+              <polygon points="2,34 8,39 2,44" fill="#ff6b00" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="weapon-info">
+            <h3 class="weapon-name">AK-FIRE</h3>
+            <div class="weapon-stats-row">
+              <div class="weapon-stat">
+                <span class="ws-label">Урон</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:88%; --c:#ff4500;"></div></div>
+                <span class="ws-val">88</span>
+              </div>
+              <div class="weapon-stat">
+                <span class="ws-label">Скорость</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:65%; --c:#ff6b00;"></div></div>
+                <span class="ws-val">65</span>
+              </div>
+              <div class="weapon-stat">
+                <span class="ws-label">Точность</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:72%; --c:#ffa500;"></div></div>
+                <span class="ws-val">72</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Оружие 2 -->
+        <article class="weapon-card">
+          <div class="weapon-type-badge weapon-type-badge--sniper">СНАЙПЕРСКАЯ</div>
+          <div class="weapon-visual">
+            <svg viewBox="0 0 260 80" class="weapon-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Длинный ствол -->
+              <rect x="2" y="36" width="200" height="8" rx="2" fill="#556"/>
+              <rect x="2" y="37" width="196" height="5" rx="2" fill="#778"/>
+              <!-- Тело -->
+              <rect x="168" y="26" width="72" height="28" rx="4" fill="#4a5568"/>
+              <!-- Приклад -->
+              <rect x="232" y="30" width="26" height="20" rx="3" fill="#3d4a5c"/>
+              <!-- Оптический прицел -->
+              <rect x="180" y="16" width="50" height="14" rx="4" fill="#2d3748"/>
+              <rect x="198" y="12" width="14" height="6" rx="2" fill="#4a5568"/>
+              <ellipse cx="205" cy="23" rx="6" ry="5" fill="#1a202c" stroke="#63b3ed" stroke-width="1.5"/>
+              <!-- Магазин -->
+              <rect x="206" y="54" width="16" height="18" rx="3" fill="#4a5568"/>
+              <!-- Сошки -->
+              <line x1="60" y1="44" x2="52" y2="64" stroke="#667" stroke-width="3" stroke-linecap="round"/>
+              <line x1="80" y1="44" x2="88" y2="64" stroke="#667" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="weapon-info">
+            <h3 class="weapon-name">AWMF-X</h3>
+            <div class="weapon-stats-row">
+              <div class="weapon-stat">
+                <span class="ws-label">Урон</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:97%; --c:#ff4500;"></div></div>
+                <span class="ws-val">97</span>
+              </div>
+              <div class="weapon-stat">
+                <span class="ws-label">Скорость</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:28%; --c:#ff6b00;"></div></div>
+                <span class="ws-val">28</span>
+              </div>
+              <div class="weapon-stat">
+                <span class="ws-label">Точность</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:95%; --c:#ffa500;"></div></div>
+                <span class="ws-val">95</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Оружие 3 -->
+        <article class="weapon-card">
+          <div class="weapon-type-badge weapon-type-badge--shotgun">ДРОБОВИК</div>
+          <div class="weapon-visual">
+            <svg viewBox="0 0 260 80" class="weapon-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Двойной ствол -->
+              <rect x="10" y="28" width="130" height="9" rx="3" fill="#666"/>
+              <rect x="10" y="41" width="130" height="9" rx="3" fill="#666"/>
+              <rect x="2" y="26" width="14" height="26" rx="3" fill="#444"/>
+              <!-- Тело -->
+              <rect x="118" y="24" width="90" height="34" rx="5" fill="#7a6a50"/>
+              <rect x="124" y="27" width="78" height="28" rx="4" fill="#8b7355"/>
+              <!-- Деревянный приклад -->
+              <rect x="198" y="28" width="50" height="28" rx="4" fill="#6b4c2a"/>
+              <rect x="200" y="30" width="46" height="24" rx="3" fill="#7a5c35"/>
+              <!-- Спуск -->
+              <path d="M165,58 Q170,72 178,72 Q186,72 186,60" fill="none" stroke="#555" stroke-width="3"/>
+              <!-- Рукоять -->
+              <rect x="178" y="56" width="20" height="18" rx="4" fill="#7a6a50"/>
+            </svg>
+          </div>
+          <div class="weapon-info">
+            <h3 class="weapon-name">M1887 INFERNO</h3>
+            <div class="weapon-stats-row">
+              <div class="weapon-stat">
+                <span class="ws-label">Урон</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:94%; --c:#ff4500;"></div></div>
+                <span class="ws-val">94</span>
+              </div>
+              <div class="weapon-stat">
+                <span class="ws-label">Скорость</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:42%; --c:#ff6b00;"></div></div>
+                <span class="ws-val">42</span>
+              </div>
+              <div class="weapon-stat">
+                <span class="ws-label">Точность</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:55%; --c:#ffa500;"></div></div>
+                <span class="ws-val">55</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Оружие 4 -->
+        <article class="weapon-card">
+          <div class="weapon-type-badge weapon-type-badge--smg">ПИСТОЛЕТ-ПУЛЕМЁТ</div>
+          <div class="weapon-visual">
+            <svg viewBox="0 0 260 80" class="weapon-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ствол -->
+              <rect x="10" y="33" width="100" height="10" rx="3" fill="#4a90d9"/>
+              <rect x="6" y="31" width="12" height="14" rx="3" fill="#3a7abf"/>
+              <!-- Тело компактное -->
+              <rect x="86" y="26" width="100" height="30" rx="6" fill="#3a7abf"/>
+              <rect x="90" y="28" width="92" height="26" rx="5" fill="#4a90d9"/>
+              <!-- Рукоять -->
+              <rect x="162" y="56" width="24" height="20" rx="5" fill="#2d6dad"/>
+              <!-- Магазин (горизонтальный) -->
+              <rect x="98" y="56" width="10" height="20" rx="3" fill="#3a7abf"/>
+              <!-- Декоративные линии -->
+              <line x1="100" y1="28" x2="100" y2="52" stroke="#5aa0e9" stroke-width="1.5" opacity="0.5"/>
+              <line x1="120" y1="28" x2="120" y2="52" stroke="#5aa0e9" stroke-width="1.5" opacity="0.5"/>
+              <line x1="140" y1="28" x2="140" y2="52" stroke="#5aa0e9" stroke-width="1.5" opacity="0.5"/>
+              <!-- Прицел -->
+              <rect x="110" y="22" width="50" height="8" rx="3" fill="#2d6dad"/>
+            </svg>
+          </div>
+          <div class="weapon-info">
+            <h3 class="weapon-name">VECTOR BLAZE</h3>
+            <div class="weapon-stats-row">
+              <div class="weapon-stat">
+                <span class="ws-label">Урон</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:60%; --c:#ff4500;"></div></div>
+                <span class="ws-val">60</span>
+              </div>
+              <div class="weapon-stat">
+                <span class="ws-label">Скорость</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:96%; --c:#ff6b00;"></div></div>
+                <span class="ws-val">96</span>
+              </div>
+              <div class="weapon-stat">
+                <span class="ws-label">Точность</span>
+                <div class="ws-bar"><div class="ws-fill" style="--w:78%; --c:#ffa500;"></div></div>
+                <span class="ws-val">78</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /weapons-grid -->
+    </div>
+  </section>
+
+  
+  <section class="section" id="modes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">ВЫБЕРИ СРАЖЕНИЕ</span>
+        <h2 class="section-title">РЕЖИМЫ ИГРЫ</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="modes-grid">
+
+        <div class="mode-card mode-card--featured">
+          <div class="mode-icon">🏆</div>
+          <div class="mode-badge">ПОПУЛЯРНО</div>
+          <h3 class="mode-name">BATTLE ROYALE</h3>
+          <p class="mode-desc">50 игроков. 1 победитель. Борьба за выживание на огромной сжимающейся карте.</p>
+          <div class="mode-meta">
+            <span>👥 50 игроков</span>
+            <span>🗺 Остров Бермуда</span>
+          </div>
+          <button class="mode-btn">Играть</button>
+        </div>
+
+        <div class="mode-card">
+          <div class="mode-icon">💀</div>
+          <h3 class="mode-name">CLASH SQUAD</h3>
+          <p class="mode-desc">Командный режим 4v4. Покупай оружие, уничтожай врагов, выигрывай раунды.</p>
+          <div class="mode-meta">
+            <span>👥 4v4</span>
+            <span>⚡ 10 раундов</span>
+          </div>
+          <button class="mode-btn">Играть</button>
+        </div>
+
+        <div class="mode-card">
+          <div class="mode-icon">🔫</div>
+          <h3 class="mode-name">DEATH MATCH</h3>
+          <p class="mode-desc">Свободная битва без правил. Максимальный хаос и бесконечные перестрелки.</p>
+          <div class="mode-meta">
+            <span>👥 До 12 игроков</span>
+            <span>⏱ 8 минут</span>
+          </div>
+          <button class="mode-btn">Играть</button>
+        </div>
+
+        <div class="mode-card">
+          <div class="mode-icon">🚁</div>
+          <h3 class="mode-name">CS RANK</h3>
+          <p class="mode-desc">Соревновательный рейтинговый режим для самых сильных. Докажи своё превосходство.</p>
+          <div class="mode-meta">
+            <span>🏅 Рейтинговый</span>
+            <span>🎯 Соло / Дуэт / Отряд</span>
+          </div>
+          <button class="mode-btn">Играть</button>
+        </div>
+
+        <div class="mode-card">
+          <div class="mode-icon">🌋</div>
+          <h3 class="mode-name">ПРОБУЖДЕНИЕ ВУЛКАНА</h3>
+          <p class="mode-desc">Специальный ивентовый режим с уникальными механиками и лавовой аренной картой.</p>
+          <div class="mode-meta">
+            <span>🔥 Ивент</span>
+            <span>👥 До 30 игроков</span>
+          </div>
+          <button class="mode-btn">Играть</button>
+        </div>
+
+        <div class="mode-card">
+          <div class="mode-icon">🤖</div>
+          <h3 class="mode-name">ОБУЧЕНИЕ</h3>
+          <p class="mode-desc">Тренировочный полигон для новых бойцов. Осваивай механики, прокачивай навыки.</p>
+          <div class="mode-meta">
+            <span>🎓 Новичкам</span>
+            <span>🤖 vs Боты</span>
+          </div>
+          <button class="mode-btn">Играть</button>
+        </div>
+
+      </div><!-- /modes-grid -->
+    </div>
+  </section>
+
+  
+  <section class="section section--dark" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">СКРИНШОТЫ</span>
+        <h2 class="section-title">ГАЛЕРЕЯ</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="slider-wrapper">
+        <div class="slider" id="slider">
+
+          <!-- Слайды (генерируются canvas-картинками через JS) -->
+          <div class="slide active" data-title="Остров Бермуда" data-desc="Тропическая арена 49 км²">
+            <canvas class="slide-canvas" id="slide0" width="900" height="500"></canvas>
+            <div class="slide-caption">
+              <h4>Остров Бермуда</h4>
+              <p>Тропическая арена 49 км²</p>
+            </div>
+          </div>
+
+          <div class="slide" data-title="Ночной Кипрос" data-desc="Пустынный континент с руинами">
+            <canvas class="slide-canvas" id="slide1" width="900" height="500"></canvas>
+            <div class="slide-caption">
+              <h4>Ночной Кипрос</h4>
+              <p>Пустынный континент с руинами</p>
+            </div>
+          </div>
+
+          <div class="slide" data-title="Вершина пик" data-desc="Снежная карта высокогорья">
+            <canvas class="slide-canvas" id="slide2" width="900" height="500"></canvas>
+            <div class="slide-caption">
+              <h4>Вершина пик</h4>
+              <p>Снежная карта высокогорья</p>
+            </div>
+          </div>
+
+          <div class="slide" data-title="Завод смерти" data-desc="Промышленная зона с укрытиями">
+            <canvas class="slide-canvas" id="slide3" width="900" height="500"></canvas>
+            <div class="slide-caption">
+              <h4>Завод смерти</h4>
+              <p>Промышленная зона с укрытиями</p>
+            </div>
+          </div>
+
+        </div><!-- /slider -->
+
+        <!-- Стрелки слайдера -->
+        <button class="slider-arrow slider-arrow--prev" id="sliderPrev" aria-label="Предыдущий">&#8249;</button>
+        <button class="slider-arrow slider-arrow--next" id="sliderNext" aria-label="Следующий">&#8250;</button>
+
+        <!-- Точки пагинации -->
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       СТАТИСТИКА
+  ============================================================ -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-target="1000000000">
+          <span class="stat-number" id="stat0">0</span>
+          <span class="stat-suffix">+</span>
+          <span class="stat-text">Скачиваний</span>
+        </div>
+        <div class="stat-item" data-target="150">
+          <span class="stat-number" id="stat1">0</span>
+          <span class="stat-suffix">+</span>
+          <span class="stat-text">Стран</span>
+        </div>
+        <div class="stat-item" data-target="80">
+          <span class="stat-number" id="stat2">0</span>
+          <span class="stat-suffix">+</span>
+          <span class="stat-text">Персонажей</span>
+        </div>
+        <div class="stat-item" data-target="5">
+          <span class="stat-number" id="stat3">0</span>
+          <span class="stat-suffix"></span>
+          <span class="stat-text">Уникальных карт</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ФУТЕР
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <span class="logo-ff">FF</span>
+            <span class="logo-text">FREE FIRE</span>
+          </div>
+          <p class="footer-tagline">Самая популярная мобильная Battle Royale игра в мире.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+            <a href="#" class="social-btn" aria-label="Twitter">✕</a>
+            <a href="#" class="social-btn" aria-label="Discord">💬</a>
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Игра</h4>
+          <ul>
+            <li><a href="#">Скачать</a></li>
+            <li><a href="#">Персонажи</a></li>
+            <li><a href="#">Оружие</a></li>
+            <li><a href="#">Карты</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Сообщество</h4>
+          <ul>
+            <li><a href="#">Новости</a></li>
+            <li><a href="#">Турниры</a></li>
+            <li><a href="#">Форум</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Поддержка</h4>
+          <ul>
+            <li><a href="#">Помощь</a></li>
+            <li><a href="#">Сообщить о баге</a></li>
+            <li><a href="#">Политика</a></li>
+            <li><a href="#">Условия</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 FREE FIRE. Все права защищены. Разработано для демонстрации.</p>
+        <p class="footer-age">18+ | Содержит игровую валюту</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Кнопка "вверх" -->
+  <button class="back-to-top" id="backToTop" aria-label="Наверх">▲</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
